@@ -60,8 +60,7 @@ router.post("/products", isAdmin, async (req, res) => {
     const { sizes = [], ...rest } = productData;
     const product = await addProduct(rest);
     if (product && product.id && Array.isArray(sizes)) {
-      await setProductPacks(product.id, sizes);
-      product.sizes = await getProductPacksByProductId(product.id);
+       product.sizes = await getProductPacksByProductId(product.id);
     }
     res.json({ message: "Product added", product });
   } catch (err) {

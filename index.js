@@ -1,4 +1,5 @@
 const express = require("express");
+const compression = require("compression");
 const cors = require("cors");
 const bodyParser = require("body-parser");
 const fs = require("fs");
@@ -9,6 +10,7 @@ const { initDB } = require("./db");
 const apiRoutes = require("./routes");
 
 const app = express();
+app.use(compression());      
 const PORT = process.env.PORT || 5000;
 
 const uploadImageDir = path.join(__dirname, "uploadimage");
